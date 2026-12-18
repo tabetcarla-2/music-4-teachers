@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Classroom Mix</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="eyebrow">APPLE MUSIC COMPANION</div>
+        <h1>Make a classroom-safe copy.</h1>
+        <p>Choose a playlist, check its content ratings, and create a clean duplicate without touching the original.</p>
+        <button id="connect" class="primary">Connect Apple Music</button>
+        <p id="status" class="status" role="status">Not connected</p>
+      </header>
+
+      <section id="workspace" class="card hidden" aria-live="polite">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">STEP 1</div>
+            <h2>Choose the source playlist</h2>
+          </div>
+          <span id="track-count" class="pill">0 tracks</span>
+        </div>
+        <label for="playlist">Playlist</label>
+        <select id="playlist"></select>
+        <button id="scan" class="secondary">Scan playlist</button>
+
+        <div id="results" class="hidden results">
+          <div class="section-heading compact">
+            <div>
+              <div class="eyebrow">STEP 2</div>
+              <h2>Review the safe copy</h2>
+            </div>
+            <span id="safe-count" class="pill safe">0 safe</span>
+          </div>
+          <div class="legend"><span class="dot clean"></span>Clean or unrated</div>
+          <div id="track-list" class="track-list"></div>
+          <div class="warning"><strong>Strict filter:</strong> explicit tracks and tracks without a known rating stay out of the copy.</div>
+          <label for="copy-name">New playlist name</label>
+          <input id="copy-name" value="Classroom Mix" maxlength="100" />
+          <button id="create" class="primary" disabled>Create safe copy</button>
+          <p id="result-message" class="status"></p>
+        </div>
+      </section>
+    </main>
+    <script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
